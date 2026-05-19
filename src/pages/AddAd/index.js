@@ -22,6 +22,7 @@ const Page = () => {
 	const fileField = useRef();
 	const history = useHistory();
 
+	// Campos controlados: o valor mostrado no input vem do estado React.
 	const [title, setTitle] = useState('');
 	const [category, setCategory] = useState('');
 	const [categories, setCategories] = useState([]);
@@ -102,6 +103,7 @@ const Page = () => {
 		<PageContainer>
 			<PageTitle>Postar um Anúncio</PageTitle>
 			<PageArea>
+				{/* ErrorMessage e um componente reutilizavel de feedback visual. */}
 				{error && 
 					<ErrorMessage>{error}</ErrorMessage>
 				}

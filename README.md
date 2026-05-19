@@ -4,6 +4,14 @@ Projeto frontend desenvolvido em React para simular as principais telas de um si
 
 Este projeto foi criado para estudo de ReactJS, componentes, rotas, consumo de API e construcao de interfaces responsivas com Tailwind CSS.
 
+## Contexto Academico
+
+Projeto criado durante estudos de ReactJS com base em atividades do curso da [B7Web](https://b7web.com.br/).
+
+Tambem utilizado em aulas do curso:
+
+- Curso Técnico de Informática para Internet do [IFSP Caraguatatuba](https://ifspcaraguatatuba.edu.br/)
+
 ## Principais Tecnologias
 
 - React 18
@@ -80,10 +88,52 @@ Os arquivos finais serao criados na pasta `build/`.
 - `npm test`: executa os testes configurados pelo Create React App.
 - `npm run eject`: expoe a configuracao interna do React Scripts.
 
-## Contexto Academico
+## Guia de Estudo (React + Tailwind)
 
-Projeto criado durante estudos de ReactJS com base em atividades do curso da [B7Web](https://b7web.com.br/).
+Esta secao foi pensada para alunos que ja conhecem HTML/CSS e estao aprendendo React e Tailwind.
 
-Tambem utilizado em aulas do curso:
+### Ordem Sugerida de Leitura
 
-- Curso Técnico de Informática para Internet do [IFSP Caraguatatuba](https://ifspcaraguatatuba.edu.br/)
+1. Entrada da aplicacao e estado global
+   - Arquivos: `src/index.js`, `src/App.js`, `src/Reducers.js`, `src/reducers/userReducer.js`
+   - Objetivo: entender ponto de entrada, `Provider`, `store` e diferenca entre estado global (Redux) e estado local (`useState`).
+
+2. Rotas e navegacao
+   - Arquivos: `src/Routes.js`, `src/components/RouteHandler.js`
+   - Objetivo: entender `Switch`, rotas com parametro (`/ad/:id`), rota privada e redirecionamento.
+
+3. API e autenticacao
+   - Arquivos: `src/helpers/OlxAPI.js`, `src/helpers/AuthHandler.js`
+   - Objetivo: aprender fluxo de login com token, cookies e diferenca entre requisicoes `GET`, `POST` JSON e `POST` com `FormData`.
+
+4. Hooks na pratica
+   - Arquivos: `src/pages/Home/index.js`, `src/pages/Ads/index.js`, `src/pages/AddAd/index.js`, `src/pages/AdPage/index.js`
+   - Objetivo: praticar `useState`, `useEffect`, `useRef`, debounce e sincronizacao de filtros com URL.
+
+5. Tailwind no projeto
+   - Arquivos: `src/App.css`, `tailwind.config.js`, `src/pages/Ads/styled.js`, `src/pages/AddAd/styled.js`
+   - Objetivo: entender `@tailwind`, `@layer`, `@apply`, utilitarios e seletores avancados como `[&_.classe]`.
+
+### Mapa Rapido de Conceitos
+
+- Componente React: funcao que retorna JSX (interface).
+- Props: dados recebidos pelo componente pai.
+- Estado (`useState`): dados que mudam durante o uso da tela.
+- Efeito (`useEffect`): executa codigo em momentos do ciclo de vida do componente.
+- Rota privada: tela protegida que exige usuario autenticado.
+- Boilerplate: codigo base repetitivo para configurar projeto/estrutura.
+
+### Fluxo de Dados Simplificado
+
+1. Usuario interage com formulario ou filtro.
+2. Componente atualiza estado local com `setState`.
+3. `useEffect` ou evento chama funcao da API.
+4. Resposta atualiza estado e React renderiza a tela novamente.
+5. Em rotas privadas, token no cookie define se o acesso e permitido.
+
+### Comandos Que Voces Mais Vao Usar
+
+- `npm install`: instala dependencias do projeto.
+- `npm start`: sobe o frontend em desenvolvimento (hot reload).
+- `npm run build`: gera versao otimizada para producao.
+- `npm test`: executa testes (quando houver casos de teste implementados).

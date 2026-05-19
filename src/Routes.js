@@ -28,6 +28,7 @@ export default () => {
 				<SignUp />
 			</RouteHandler>
 			<RouteHandler exact path="/ad/:id">
+				{/* :id representa um parametro dinamico da URL (ex.: /ad/123). */}
 				<AdPage />
 			</RouteHandler>
 			{/* A prop private indica que esta rota exige usuario autenticado. */}
@@ -39,6 +40,7 @@ export default () => {
 			</RouteHandler>
 			{/* Rota coringa: exibida quando nenhuma rota anterior corresponde. */}
 			<RouteHandler path="*">
+				{/* path="*" funciona como rota de fallback (404). */}
 				<NotFound />
 			</RouteHandler>
 		</Switch>

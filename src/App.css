@@ -1,11 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 
+/*
+Diretivas base do Tailwind:
+- base: normalizacao e estilos base.
+- components: classes de componentes reutilizaveis.
+- utilities: utilitarios prontos (m-4, text-center, etc.).
+*/
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
+	/* @apply permite combinar utilitarios Tailwind dentro de um seletor CSS. */
     @apply m-0 bg-[#EEE] font-sans;
   }
 }

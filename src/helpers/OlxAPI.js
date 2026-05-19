@@ -3,6 +3,13 @@ import qs from 'qs';
 
 const BASEAPI = 'http://localhost:4000';
 
+/*
+Resumo para estudo:
+- apiFetchGet: busca dados pela URL (query string).
+- apiFetchPost: envia JSON (login/cadastro).
+- apiFetchFile: envia FormData (upload de imagens).
+*/
+
 // Usado para formularios com upload de arquivos, pois FormData nao usa JSON.
 const apiFetchFile = async (endpoint, body) => {
 	if (!body.token) {
@@ -131,4 +138,5 @@ const OlxAPI = {
 	}
 };
 
+// Exporta uma funcao para manter um padrao de uso parecido com custom hook (useApi()).
 export default () => OlxAPI;

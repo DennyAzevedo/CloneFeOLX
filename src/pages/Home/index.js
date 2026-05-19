@@ -13,6 +13,7 @@ const Page = () => {
 	const [adList, setAdList] = useState([]);
 
 	useEffect(() => {
+		// Dependencias [] = executa apenas uma vez, quando o componente monta.
 		// Carrega os estados para preencher o select de busca.
 		const getStates = async () => {
 			const sList = await api.getStates();
@@ -22,6 +23,7 @@ const Page = () => {
 	}, []);
 
 	useEffect(() => {
+		// Separar efeitos por responsabilidade facilita manutencao e estudo.
 		// Carrega as categorias para montar os atalhos da area de busca.
 		const getCategories = async () => {
 			const cats = await api.getCategories();
@@ -49,6 +51,7 @@ const Page = () => {
 					<div className="flex rounded-[5px] bg-[#9BB83C] px-[15px] py-[20px] shadow-[1px_1px_1px_0.3px_rgba(0,0,0,0.2)]">
 						{/* O formulario envia os filtros como query string para a pagina /ads. */}
 						<form className="flex flex-1" method="GET" action='/ads'>
+							{/* method GET coloca os filtros na URL, facilitando compartilhar buscas. */}
 							<input
 								className="mr-[20px] h-[40px] flex-1 rounded-[5px] border-0 px-[10px] text-[15px] text-black outline-none"
 								type="text"

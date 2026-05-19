@@ -1,5 +1,8 @@
 import { cn } from '../../helpers/classNames';
 
+// Observacao didatica:
+// Este arquivo usa Tailwind com seletores avancados, por exemplo:
+// [&_.classe]:... aplica estilo em elementos internos com aquela classe.
 export const PageArea = ({ className, ...props }) => (
 	<div
 		className={cn(

@@ -1,5 +1,6 @@
 import Cookies from 'js-cookie';
 
+// Este arquivo concentra a regra de sessao no frontend (login/logout/token).
 export const isLogged = () => {
 	// O token no cookie indica que o usuario ja fez login.
 	let token = Cookies.get('token');
@@ -18,5 +19,6 @@ export const doLogin = (token, rememberPassword = false) => {
 
 export const doLogout = () => {
 	// Remover o token encerra a sessao no frontend.
+	// Qualquer rota privada vai bloquear o acesso sem esse cookie.
 	Cookies.remove('token');
 }

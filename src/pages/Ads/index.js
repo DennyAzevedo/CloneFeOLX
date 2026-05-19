@@ -13,13 +13,14 @@ import {
 import AdItem from '../../components/partials/AdItem'
 import useApi from '../../helpers/OlxAPI';
 
+// Variavel fora do componente para manter referencia do debounce entre renders.
 let timer;
 const Page = () => {
 	const api = useApi();
 	const history = useHistory();
 
 	const useQueryString = () => {
-    // URLSearchParams facilita ler filtros vindos da URL, como ?q=fone&cat=tech.
+  // URLSearchParams facilita ler filtros vindos da URL, como ?q=fone&cat=tech.
     return new URLSearchParams(useLocation().search);
 	}
 	const query = useQueryString();
@@ -56,7 +57,7 @@ const Page = () => {
     if (timer) {
       clearTimeout(timer);
     }
-    // Aguarda 1 segundo antes de buscar, evitando chamadas a cada tecla digitada.
+    // Debounce: aguarda 1 segundo antes de buscar, evitando chamadas a cada tecla digitada.
     timer = setTimeout(getAdsList, 1000);
     setResultOpacity(0.3);
     setCurrentPage(1)
@@ -124,6 +125,7 @@ const Page = () => {
 			<PageArea>
 				<div className="leftSide">
           <form method="GET">
+          {/* Formulario controlado: value + onChange mantem o estado no React. */}
 						<input
 							type="text"
 							name="q"

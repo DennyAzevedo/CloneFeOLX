@@ -28,6 +28,7 @@ const Page = () => {
 	const [adInfo, setAdInfo] = useState({});
 
 	useEffect(() => { 
+		// [] executa apenas no primeiro render.
 		// Busca os detalhes do anuncio e tambem outras ofertas do mesmo vendedor.
 		const getAdInfo = async (id) => {
 			const json = await api.getAd(id, true);
@@ -85,6 +86,7 @@ const Page = () => {
 							{/* Fake renderiza um bloco cinza enquanto os dados ainda carregam. */}
 							{loading && <Fake height={300} />}
 							{adInfo.images && 
+								/* Biblioteca externa para carrossel: recebe uma lista de imagens. */
 								<Slide>
 									{adInfo.images.map((img, k) => 
 										<div key={k} className="each-slide">

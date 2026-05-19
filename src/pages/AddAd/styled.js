@@ -1,5 +1,7 @@
 import { cn } from '../../helpers/classNames'
 
+// As regras abaixo usam utilitarios Tailwind para montar estilos de um formulario complexo.
+// Exemplo: [&_.area--input_input]:... estiliza qualquer input dentro de .area--input.
 export const PageArea = ({ className, ...props }) => (
 	<div
 		className={cn(
